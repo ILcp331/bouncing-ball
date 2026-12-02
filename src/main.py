@@ -1,6 +1,6 @@
 import pygame as pg
 
-from .constants import FPS, WIDTH, HEIGHT, AREA_CENTER, AREA_RADIUS
+from .constants import FPS, TPS, WIDTH, HEIGHT
 from .ball import Ball
 
 
@@ -37,4 +37,4 @@ class Game:
         self.update_sprites()
 
         pg.display.update()
-        self.dt_fraction = self.clock.tick(FPS) * FPS / 1000
+        self.dt_fraction = (self.clock.tick(FPS) / 1000) / (1 / TPS)

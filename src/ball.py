@@ -4,6 +4,8 @@ from .constants import AREA_CENTER, AREA_RADIUS
 
 
 class Ball(pg.sprite.Sprite):
+    GRAVITY = 1
+
     def __init__(
         self,
         pos: tuple[float, float],
@@ -25,7 +27,9 @@ class Ball(pg.sprite.Sprite):
         self.rect.center = self.pos
 
     def physics(self, dt: float):
-        pass
+        self.vel.y += self.GRAVITY * dt
+
+        self.pos += self.vel * dt
 
     def update(self, dt: float):
         self.physics(dt)
