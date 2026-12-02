@@ -19,7 +19,7 @@ class Game:
         # Sprites
         self.ring = Ring((WIDTH / 2, HEIGHT / 2), 450, 16)
         self.balls.add(
-            Ball(self.ring, self.ring.pos, 16),
+            Ball(self.ring, self.ring.pos + pg.Vector2(128, 0), 16),
         )
 
         pg.display.set_caption('Bouncing Ball Physics')

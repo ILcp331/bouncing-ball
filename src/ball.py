@@ -23,6 +23,7 @@ class Ball(pg.sprite.Sprite):
 
         self.pos = pg.Vector2(*pos)
         self.vel = pg.Vector2(0, 0)
+        self.angle = self.calc_angle_to_ring()
 
         self.image = pg.Surface((self.radius * 2, self.radius * 2), pg.SRCALPHA)
         self.image.fill(pg.Color(255, 255, 255, 0))
@@ -34,6 +35,14 @@ class Ball(pg.sprite.Sprite):
         )
         self.rect = self.image.get_rect()
         self.rect.center = self.pos
+
+    def calc_angle_to_ring(self) -> float:
+        dx, dy = self.pos - self.ring.pos
+
+        theta = math.atan2(-dy, dx)
+        theta = math.degrees(theta)
+
+        return theta
 
     def is_outside_ring(self) -> bool:
         dx, dy = self.pos - self.ring.pos
@@ -50,7 +59,5 @@ class Ball(pg.sprite.Sprite):
     def update(self, dt: float):
         self.physics(dt)
 
+        self.angle = self.calc_angle_to_ring()
         self.rect.center = self.pos
-
-        print(self.rect)
-        print(self.is_outside_ring())
