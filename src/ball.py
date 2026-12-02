@@ -1,6 +1,6 @@
 import pygame as pg
 
-from .constants import AREA_CENTER, AREA_RADIUS
+from .ring import Ring
 
 
 class Ball(pg.sprite.Sprite):
@@ -10,7 +10,7 @@ class Ball(pg.sprite.Sprite):
         self,
         pos: tuple[float, float],
         radius: float,
-        color: tuple[int, int, int] = (0, 0, 0),
+        color: tuple[int, int, int] = (255, 128, 128),
         *groups
     ):
         super().__init__(*groups)
@@ -20,9 +20,14 @@ class Ball(pg.sprite.Sprite):
         self.pos = pg.Vector2(*pos)
         self.vel = pg.Vector2(0, 0)
 
-        self.image = pg.Surface((self.radius * 2, self.radius * 2))
+        self.image = pg.Surface((self.radius * 2, self.radius * 2), pg.SRCALPHA)
         self.image.fill(pg.Color(255, 255, 255, 0))
-        pg.draw.circle(self.image, self.color, (self.radius, self.radius), self.radius)
+        pg.draw.circle(
+            self.image,
+            self.color,
+            (self.radius, self.radius),
+            self.radius
+        )
         self.rect = self.image.get_rect()
         self.rect.center = self.pos
 
@@ -35,3 +40,5 @@ class Ball(pg.sprite.Sprite):
         self.physics(dt)
 
         self.rect.center = self.pos
+
+        print(self.rect)

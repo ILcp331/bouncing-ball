@@ -2,7 +2,7 @@ import pygame as pg
 
 from .constants import FPS, TPS, WIDTH, HEIGHT
 from .ball import Ball
-
+from .ring import Ring
 
 pg.init()
 
@@ -15,9 +15,14 @@ class Game:
         self.dt_fraction = 1.0
 
         self.balls = pg.sprite.Group()
+
+        # Sprites
+        center = (WIDTH / 2, HEIGHT / 2)
         self.balls.add(
-            Ball((WIDTH / 2, HEIGHT / 2), 16),
+            Ball(center, 16),
         )
+
+        self.ring = Ring(center, 450, 16)
 
         pg.display.set_caption('Bouncing Ball Physics')
 
@@ -25,14 +30,15 @@ class Game:
         self.balls.update(self.dt_fraction)
         self.balls.draw(self.window)
 
+        self.ring.update()
+        self.window.blit(self.ring.image, self.ring.rect)
+
     def mainloop(self):
         self.window.fill((255, 255, 255))
 
         for e in pg.event.get():
             if e.type == pg.QUIT:
                 self.running = False
-
-        print(f'{self.clock.get_fps()} | {self.dt_fraction * 100:.2f}%')
 
         self.update_sprites()
 
