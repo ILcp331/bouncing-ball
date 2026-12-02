@@ -1,3 +1,5 @@
+import math
+
 import pygame as pg
 
 from .ring import Ring
@@ -8,12 +10,14 @@ class Ball(pg.sprite.Sprite):
 
     def __init__(
         self,
+        ring: Ring,
         pos: tuple[float, float],
         radius: float,
         color: tuple[int, int, int] = (255, 128, 128),
         *groups
     ):
         super().__init__(*groups)
+        self.ring = ring
         self.radius = radius
         self.color = pg.Color(*color)
 
@@ -31,6 +35,13 @@ class Ball(pg.sprite.Sprite):
         self.rect = self.image.get_rect()
         self.rect.center = self.pos
 
+    def is_outside_ring(self) -> bool:
+        dx, dy = self.pos - self.ring.pos
+        distance = math.sqrt(dx * dx + dy * dy) + self.radius
+        area_radius = self.ring.radius - self.ring.thickness / 2
+
+        return distance > area_radius
+
     def physics(self, dt: float):
         self.vel.y += self.GRAVITY * dt
 
@@ -42,3 +53,4 @@ class Ball(pg.sprite.Sprite):
         self.rect.center = self.pos
 
         print(self.rect)
+        print(self.is_outside_ring())

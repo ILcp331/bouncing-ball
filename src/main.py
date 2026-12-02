@@ -17,12 +17,10 @@ class Game:
         self.balls = pg.sprite.Group()
 
         # Sprites
-        center = (WIDTH / 2, HEIGHT / 2)
+        self.ring = Ring((WIDTH / 2, HEIGHT / 2), 450, 16)
         self.balls.add(
-            Ball(center, 16),
+            Ball(self.ring, self.ring.pos, 16),
         )
-
-        self.ring = Ring(center, 450, 16)
 
         pg.display.set_caption('Bouncing Ball Physics')
 
