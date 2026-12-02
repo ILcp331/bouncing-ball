@@ -1,0 +1,119 @@
+import math
+
+import pygame as pg
+
+pg.init()
+
+
+RectVector = tuple[float, float] | pg.Vector2
+
+class PolarVector:
+    def __init__(
+        self,
+        magnitude: float,
+        direction: float,
+        *,
+        range_0_360: bool = False
+    ):
+        self.__range_0_360 = range_0_360
+
+        self.magnitude = magnitude
+        self.direction = self.normalize_angle(direction,
+                                              range_0_360=self.__range_0_360)
+
+    def __str__(self):
+        return f'({self.magnitude}, {self.direction}°)'
+
+    def __repr__(self):
+        return f'PolarVector(r={self.magnitude}, θ={self.direction}°)'
+
+    # ADDITION
+    def __add__(self, other):
+        other = self.__validify_vector(other)
+
+        self_cart = self.as_cartesian()
+        other_cart = other.as_cartesian()
+
+        result_cart = self_cart + other_cart
+        result_polar = self.from_cartesian(result_cart)
+
+        return result_polar
+
+    def __radd__(self, other):
+        return self.__add__(other)
+
+    # NEGATION
+    def __neg__(self):
+        new_dir = self.direction + 180
+        new_dir = self.normalize_angle(new_dir, range_0_360=self.__range_0_360)
+
+        return PolarVector(self.magnitude, new_dir, range_0_360=self.__range_0_360)
+
+    # SUBTRACTION
+    def __sub__(self, other):
+        other = self.__validify_vector(other)
+
+        return self.__add__(other.__neg__())
+
+    def __rsub__(self, other):
+        other = self.__validify_vector(other)
+
+        return other.__add__(self.__neg__())
+
+    # MULTIPLICATION
+    def __mul__(self, other):
+        # The scalar has to be a number
+        if not isinstance(other, (int, float)):
+            return NotImplemented
+
+        return PolarVector(self.magnitude * other, self.direction, range_0_360=self.__range_0_360)
+
+    def __rmul__(self, other):
+        return self.__mul__(other)
+
+    def as_cartesian(self) -> pg.Vector2:
+        cart = pg.Vector2()
+        cart.from_polar((self.magnitude, self.direction))
+
+        return cart
+
+    @classmethod
+    def from_cartesian(cls, cartesian: RectVector):
+        polar = pg.Vector2(*cartesian).as_polar()
+
+        return cls(*polar)
+
+    @staticmethod
+    def normalize_angle(angle: float, *, range_0_360: bool = False) -> float:
+        if range_0_360:
+            return angle % 360
+
+        return (angle + 180) % 360 - 180
+
+    @staticmethod
+    def __validify_vector(other) -> PolarVector:
+        # Other is simply another vector, don't need to do anything
+        if isinstance(other, PolarVector):
+            return other
+
+        # Other is not a tuple (invalid)
+        if not isinstance(other, tuple):
+            return NotImplemented
+
+        # Other is a tuple that doesn't have exactly 2 elements (invalid)
+        if len(other) != 2:
+            raise ValueError(
+                f'Operand vector tuple must have exactly 2 items: (r, θ), '
+                f'got {other} with {len(other)} items instead.'
+            )
+
+        # Other is a tuple but doesn't consist of numbers (invalid)
+        if not (isinstance(other[0], (int, float)) and
+                isinstance(other[1], (int, float))):
+            raise TypeError(
+                f'Operand vector tuple must be composed of exact 2 numbers, '
+                f'got {other} with items of type {type(other[0])} and {type(other[1])} instead.'
+            )
+
+        # Other is a tuple consisting of exactly 2 numbers
+        return PolarVector(*other)
