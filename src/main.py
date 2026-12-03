@@ -39,12 +39,10 @@ class Game:
 
     def draw_debug(self):
         for ball in self.balls:
-            line_vector = PolarVector(self.DEBUG_LINE_LENGTH, ball.angle)
+            line_start = self.ring.pos
+            line_end = self.ring.pos + ball.center_vector.as_cartesian()
 
-            line_start = self.ring.pos.copy()
-            line_end = line_vector.as_cartesian() + line_start
-
-            pg.draw.line(
+            pg.draw.aaline(
                 self.window,
                 ball.color,
                 line_start,

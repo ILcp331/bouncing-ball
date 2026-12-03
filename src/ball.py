@@ -24,7 +24,7 @@ class Ball(pg.sprite.Sprite):
 
         self.pos = pg.Vector2(*pos)
         self.vel = pg.Vector2(0, 0)
-        self.angle = self.calc_angle_to_ring()
+        self.center_vector = self.get_vector_from_center()
 
         self.image = pg.Surface((self.radius * 2, self.radius * 2), pg.SRCALPHA)
         self.image.fill(pg.Color(255, 255, 255, 0))
@@ -37,13 +37,11 @@ class Ball(pg.sprite.Sprite):
         self.rect = self.image.get_rect()
         self.rect.center = self.pos
 
-    def calc_angle_to_ring(self) -> float:
-        dx, dy = self.pos - self.ring.pos
+    def get_vector_from_center(self) -> PolarVector:
+        dpos = self.pos - self.ring.pos
+        vector = PolarVector.from_cartesian(dpos)
 
-        theta = math.atan2(dy, dx)
-        theta = math.degrees(theta)
-
-        return theta
+        return vector
 
     def is_outside_ring(self) -> bool:
         dx, dy = self.pos - self.ring.pos
@@ -53,7 +51,7 @@ class Ball(pg.sprite.Sprite):
         return distance > area_radius
 
     def bounce(self):
-        tangent_angle = self.angle + 90
+        tangent_angle = self.center_vector.direction + 90
 
         vel_vector = PolarVector.from_cartesian(self.vel)
         vel_vector.reflect_direction(tangent_angle)
@@ -71,5 +69,5 @@ class Ball(pg.sprite.Sprite):
     def update(self, dt: float):
         self.physics(dt)
 
-        self.angle = self.calc_angle_to_ring()
+        self.center_vector = self.get_vector_from_center()
         self.rect.center = self.pos
