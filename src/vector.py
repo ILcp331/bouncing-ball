@@ -33,6 +33,17 @@ class PolarVector:
     def __repr__(self):
         return f'PolarVector({self.magnitude}, {self.direction})'
 
+    def __format__(self, format_spec):
+        if format_spec == 'deg':
+            return f'({self.magnitude}, {self.direction}°)'
+
+        if format_spec == 'rad':
+            return f'({self.magnitude}, {math.radians(self.direction)})'
+
+        magnitude_formatted = self.magnitude.__format__(format_spec)
+        direction_formatted = self.direction.__format__(format_spec)
+        return f'({magnitude_formatted}, {direction_formatted}°)'
+
     # ADDITION
     def __add__(self, other):
         other = PolarVector.__validify_vector(other)
