@@ -18,14 +18,14 @@ class PolarVector:
         self.__range_0_360 = range_0_360
 
         self.magnitude = magnitude
-        self.direction = self.normalize_angle(direction,
-                                              range_0_360=self.__range_0_360)
+        self.direction = direction
+        self.normalize_direction()
 
     def __str__(self):
         return f'({self.magnitude}, {self.direction}°)'
 
     def __repr__(self):
-        return f'PolarVector(r={self.magnitude}, θ={self.direction}°)'
+        return f'PolarVector({self.magnitude}, {self.direction})'
 
     # ADDITION
     def __add__(self, other):
@@ -45,9 +45,11 @@ class PolarVector:
     # NEGATION
     def __neg__(self):
         new_dir = self.direction + 180
-        new_dir = self.normalize_angle(new_dir, range_0_360=self.__range_0_360)
 
-        return PolarVector(self.magnitude, new_dir, range_0_360=self.__range_0_360)
+        result = PolarVector(self.magnitude, new_dir, range_0_360=self.__range_0_360)
+        result.normalize_direction()
+
+        return result
 
     # SUBTRACTION
     def __sub__(self, other):
@@ -73,7 +75,7 @@ class PolarVector:
             result.magnitude = abs(result.magnitude)
 
             result.direction += 180  # Flip direction in this case
-            result.direction = self.normalize_angle(result.direction)
+            result.normalize_direction()
 
         return result
 
@@ -115,6 +117,9 @@ class PolarVector:
 
         return cls(*polar)
 
+    def normalize_direction(self) -> None:
+        self.direction = self.normalize_angle(self.direction, range_0_360=self.__range_0_360)
+
     @staticmethod
     def normalize_angle(angle: float, *, range_0_360: bool = False) -> float:
         if range_0_360:
@@ -149,3 +154,5 @@ class PolarVector:
 
         # Other is a tuple consisting of exactly 2 numbers
         return PolarVector(*other)
+
+incoming = PolarVector()
