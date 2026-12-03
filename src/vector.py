@@ -66,10 +66,42 @@ class PolarVector:
         if not isinstance(other, (int, float)):
             return NotImplemented
 
-        return PolarVector(self.magnitude * other, self.direction, range_0_360=self.__range_0_360)
+        result = PolarVector(self.magnitude * other, self.direction, range_0_360=self.__range_0_360)
+
+        # Magnitude would be negative if the scalar was negative
+        if result.magnitude < 0:
+            result.magnitude = abs(result.magnitude)
+
+            result.direction += 180  # Flip direction in this case
+            result.direction = self.normalize_angle(result.direction)
+
+        return result
 
     def __rmul__(self, other):
         return self.__mul__(other)
+
+    # COMPARISON
+    def __eq__(self, value):
+        value = self.__validify_vector(value)
+
+        if not math.isclose(self.magnitude, value.magnitude):
+            return False
+
+        if not math.isclose(self.direction, value.direction):
+            return False
+
+        return True
+
+    # OTHER
+    def __iter__(self):
+        yield self.magnitude
+        yield self.direction
+
+    def __round__(self, ndigits=None):
+        return PolarVector(
+            round(self.magnitude, ndigits),
+            round(self.direction, ndigits)
+        )
 
     def as_cartesian(self) -> pg.Vector2:
         cart = pg.Vector2()
