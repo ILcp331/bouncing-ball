@@ -25,26 +25,28 @@ class Game:
         # Sprites
         self.ring = Ring((WIDTH / 2, HEIGHT / 2), 450, 16)
         self.balls.add(
-            Ball(self.ring, self.ring.pos + pg.Vector2(128, 0), 16),
+            Ball(self.ring, self.ring.pos + pg.Vector2(0.1, -256), 16, (255, 128, 128)),
+            Ball(self.ring, self.ring.pos + pg.Vector2(0.2, -256), 16, (128, 255, 128)),
+            Ball(self.ring, self.ring.pos + pg.Vector2(0.3, -256), 16, (128, 128, 255)),
         )
 
         pg.display.set_caption('Bouncing Ball Physics')
 
     def update_sprites(self):
-        self.balls.update(self.dt_fraction)
-        self.balls.draw(self.window)
-
         self.ring.update()
         self.window.blit(self.ring.image, self.ring.rect)
+
+        self.balls.update(self.dt_fraction)
+        self.balls.draw(self.window)
 
     def draw_debug(self):
         for ball in self.balls:
             line_start = self.ring.pos
-            line_end = self.ring.pos + ball.center_vector.as_cartesian()
+            line_end = self.ring.pos + ball.get_vector_from_center().as_cartesian()
 
             pg.draw.aaline(
                 self.window,
-                ball.color,
+                ball.color - pg.Color(64, 64, 64),
                 line_start,
                 line_end,
                 width=self.DEBUG_LINE_THICKNESS
