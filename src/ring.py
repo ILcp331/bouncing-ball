@@ -24,7 +24,7 @@ class Ring(pg.sprite.Sprite):
             pg.SRCALPHA
         )
         self.image.fill(pg.Color(255, 255, 255, 0))
-        pg.draw.circle(
+        pg.draw.aacircle(
             self.image,
             self.color,
             (self.radius + self.thickness / 2,

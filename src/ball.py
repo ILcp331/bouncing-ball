@@ -27,7 +27,7 @@ class Ball(pg.sprite.Sprite):
 
         self.image = pg.Surface((self.radius * 2, self.radius * 2), pg.SRCALPHA)
         self.image.fill(pg.Color(255, 255, 255, 0))
-        pg.draw.circle(
+        pg.draw.circle(  # Not using aacircle due to the clear cutoff on the edges
             self.image,
             self.color,
             (self.radius, self.radius),

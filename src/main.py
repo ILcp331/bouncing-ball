@@ -9,7 +9,19 @@ pg.init()
 
 
 class Game:
-    BALL_SPAWN_OFFSET = (0, -256)
+    RING_POS = (WIDTH / 2, HEIGHT / 2)
+    RING_RADIUS = 450
+    RING_THICKNESS = 16
+
+    BALL_RADIUS = 16
+    BALL_COUNT = 2048
+    BALL_OFFSET = (0.0000025, 0)
+    BALL_INIT_POS = (
+        RING_POS[0] - (BALL_COUNT / 2 * BALL_OFFSET[0]),
+        RING_POS[1] - 300
+    )
+    BALL_COLOR_INIT_HSLA = (0, 100, 75, 100)
+    BALL_COLOR_OFFSET_HSLA = (360 / BALL_COUNT, 0, 0, 0)
 
     DEBUG_RING_CENTER_RADIUS = 4
     DEBUG_LINE_THICKNESS = 4
@@ -25,14 +37,14 @@ class Game:
         self.balls = pg.sprite.Group()
 
         # Sprites
-        self.ring = Ring((WIDTH / 2, HEIGHT / 2), 450, 16)
+        self.ring = Ring(self.RING_POS, self.RING_RADIUS, self.RING_THICKNESS)
         self.spawn_balls(
-            64,
-            16,
-            self.ring.pos + self.BALL_SPAWN_OFFSET,
-            (0.0001, 0),
-            (0, 100, 75, 100),
-            (8, 0, 0, 0)
+            self.BALL_COUNT,
+            self.BALL_RADIUS,
+            self.BALL_INIT_POS,
+            self.BALL_OFFSET,
+            self.BALL_COLOR_INIT_HSLA,
+            self.BALL_COLOR_OFFSET_HSLA
         )
 
         pg.display.set_caption('Bouncing Ball Physics')
@@ -41,18 +53,18 @@ class Game:
         self,
         ball_count: int,
         ball_radius: float,
-        init_pos: tuple[float, float],
+        pos_init: tuple[float, float],
         pos_offset: tuple[float, float],
-        init_color_hsla: tuple[int, int, int, int],
+        color_init_hsla: tuple[int, int, int, int],
         color_offset_hsla: tuple[int, int, int, int],
     ):
         for n in range(ball_count):
-            ball_pos = init_pos + pg.Vector2(*pos_offset) * n
+            ball_pos = pos_init + pg.Vector2(*pos_offset) * n
             ball_color_hsla = (
-                (init_color_hsla[0] + color_offset_hsla[0] * n) % 360,  # Hue
-                (init_color_hsla[1] + color_offset_hsla[1] * n),        # Saturation
-                (init_color_hsla[2] + color_offset_hsla[2] * n),        # Lightness
-                (init_color_hsla[3] + color_offset_hsla[3] * n)         # Alpha
+                (color_init_hsla[0] + color_offset_hsla[0] * n) % 360,  # Hue
+                (color_init_hsla[1] + color_offset_hsla[1] * n),        # Saturation
+                (color_init_hsla[2] + color_offset_hsla[2] * n),        # Lightness
+                (color_init_hsla[3] + color_offset_hsla[3] * n)         # Alpha
             )
 
             self.balls.add(
