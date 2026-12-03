@@ -3,6 +3,7 @@ import math
 import pygame as pg
 
 from .ring import Ring
+from .vector import PolarVector
 
 
 class Ball(pg.sprite.Sprite):
@@ -39,7 +40,7 @@ class Ball(pg.sprite.Sprite):
     def calc_angle_to_ring(self) -> float:
         dx, dy = self.pos - self.ring.pos
 
-        theta = math.atan2(-dy, dx)
+        theta = math.atan2(dy, dx)
         theta = math.degrees(theta)
 
         return theta
@@ -51,10 +52,21 @@ class Ball(pg.sprite.Sprite):
 
         return distance > area_radius
 
+    def bounce(self):
+        tangent_angle = self.angle + 90
+
+        vel_vector = PolarVector.from_cartesian(self.vel)
+        vel_vector.reflect_direction(tangent_angle)
+
+        self.vel = vel_vector.as_cartesian()
+
     def physics(self, dt: float):
         self.vel.y += self.GRAVITY * dt
 
         self.pos += self.vel * dt
+
+        if self.is_outside_ring():
+            self.bounce()
 
     def update(self, dt: float):
         self.physics(dt)
