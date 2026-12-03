@@ -14,7 +14,7 @@ class Game:
     RING_THICKNESS = 16
 
     BALL_RADIUS = 16
-    BALL_COUNT = 2048
+    BALL_COUNT = 64
     BALL_OFFSET = (0.0000025, 0)
     BALL_INIT_POS = (
         RING_POS[0] - (BALL_COUNT / 2 * BALL_OFFSET[0]),
