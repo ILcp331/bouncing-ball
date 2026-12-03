@@ -1,7 +1,6 @@
 import pygame as pg
 
 from .constants import FPS, TPS, WIDTH, HEIGHT
-from .vector import PolarVector
 from .ball import Ball
 from .ring import Ring
 
