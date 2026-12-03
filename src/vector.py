@@ -5,7 +5,7 @@ import pygame as pg
 pg.init()
 
 
-RectVector = tuple[float, float] | pg.Vector2
+_RectVector = tuple[float, float] | pg.Vector2
 
 
 class PolarVector:
@@ -29,7 +29,7 @@ class PolarVector:
         self.normalize_direction()
 
     @classmethod
-    def from_cartesian(cls, cartesian: RectVector) -> PolarVector:
+    def from_cartesian(cls, cartesian: _RectVector) -> PolarVector:
         """Initializes a new PolarVector by converting a given rectangular vector.
 
         Args:
@@ -62,7 +62,7 @@ class PolarVector:
 
     # ADDITION
     def __add__(self, other):
-        other = PolarVector.__validify_vector(other)
+        other = PolarVector._validify_vector(other)
         if other == NotImplemented:
             return NotImplemented
 
@@ -88,14 +88,14 @@ class PolarVector:
 
     # SUBTRACTION
     def __sub__(self, other):
-        other = PolarVector.__validify_vector(other)
+        other = PolarVector._validify_vector(other)
         if other == NotImplemented:
             return NotImplemented
 
         return self.__add__(other.__neg__())
 
     def __rsub__(self, other):
-        other = PolarVector.__validify_vector(other)
+        other = PolarVector._validify_vector(other)
         if other == NotImplemented:
             return NotImplemented
 
@@ -123,7 +123,7 @@ class PolarVector:
 
     # COMPARISON
     def __eq__(self, value):
-        value = PolarVector.__validify_vector(value)
+        value = PolarVector._validify_vector(value)
         if value == NotImplemented:
             return NotImplemented
 
@@ -205,8 +205,8 @@ class PolarVector:
             float: The resulting scalar value.
         """
 
-        v1 = PolarVector.__validify_vector(a)
-        v2 = PolarVector.__validify_vector(b)
+        v1 = PolarVector._validify_vector(a)
+        v2 = PolarVector._validify_vector(b)
 
         if v1 == NotImplemented:
             raise TypeError(
@@ -257,7 +257,7 @@ class PolarVector:
         return (angle + 180) % 360 - 180
 
     @staticmethod
-    def __validify_vector(other) -> PolarVector:
+    def _validify_vector(other) -> PolarVector:
         # Other is simply another vector, don't need to do anything
         if isinstance(other, PolarVector):
             return other
@@ -283,6 +283,11 @@ class PolarVector:
 
         # Other is a tuple consisting of exactly 2 numbers
         return PolarVector(*other)
+
+
+__all__ = [
+    'PolarVector'
+]
 
 
 if __name__ == "__main__":
