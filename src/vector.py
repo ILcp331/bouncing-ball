@@ -15,6 +15,15 @@ class PolarVector:
         *,
         range_0_360: bool = False
     ):
+        """Initialize a polar vector object with given magitube and direction components.
+
+        Args:
+            magnitude (float): The magnitude of the vector.
+            direction (float): The direction of the vector. Measured in degrees
+            range_0_360 (bool, optional): Whether to wrap the direction of this vector to be between \
+            0° and 360°. If False, direction is wrapped to -180° and 180° instead. Defaults to False.
+        """
+
         self.__range_0_360 = range_0_360
 
         self.magnitude = magnitude
@@ -86,6 +95,10 @@ class PolarVector:
     def __eq__(self, value):
         value = PolarVector.__validify_vector(value)
 
+        # Other value is invalid
+        if value == NotImplemented:
+            return False
+
         if not math.isclose(self.magnitude, value.magnitude):
             return False
 
@@ -107,6 +120,15 @@ class PolarVector:
 
     # PUBLIC METHODS
     def reflect_direction(self, mirror_angle: float) -> None:
+        """Reflects this vector's direction in place off of a "mirror" based on its angle.
+
+        Args:
+            mirror_angle (float): The angle of the mirror line that this vector will be reflected off of.
+
+        Raises:
+            TypeError: If a non-number (neither int or float) is passed into `mirror_angle`.
+        """
+
         if not isinstance(mirror_angle, (int, float)):
             raise TypeError(
                 f'Mirror angle must be a number, '
@@ -117,6 +139,16 @@ class PolarVector:
 
     @staticmethod
     def dot(v1: PolarVector, v2: PolarVector) -> float:
+        """Calculates the dot product between two PolarVectors.
+
+        Args:
+            v1 (PolarVector): Vector 1
+            v2 (PolarVector): Vector 2
+
+        Returns:
+            float: The resulting scalar value.
+        """
+
         v1 = PolarVector.__validify_vector(v1)
         v2 = PolarVector.__validify_vector(v1)
 
@@ -129,22 +161,58 @@ class PolarVector:
 
     # HELPER METHODS
     def as_cartesian(self) -> pg.Vector2:
+        """Converts this vector into cartesian coordinates.
+
+        Returns:
+            pg.Vector2: The converted rectangular vector.
+        """
+
         cart = pg.Vector2()
         cart.from_polar((self.magnitude, self.direction))
 
         return cart
 
     @classmethod
-    def from_cartesian(cls, cartesian: RectVector):
+    def from_cartesian(cls, cartesian: RectVector) -> PolarVector:
+        """Creates a new PolarVector by converting the given rectangular vector.
+
+        _extended_summary_
+
+        Args:
+            cartesian (RectVector): Cartesian coordinates to be used for conversion.
+
+        Returns:
+            PolarVector: The resulting converted vector in polar form.
+        """
+
         polar = pg.Vector2(*cartesian).as_polar()
 
         return cls(*polar)
 
     def normalize_direction(self) -> None:
+        """Normalizes this vector's direction in place to be between -180° and 180° (0° and 360° if \
+           self.__range_0_360 is True).
+
+        Essentially does the same thing as `self.direction = PolarVector.normalize_angle(self.direction)`.
+        """
+
         self.direction = PolarVector.normalize_angle(self.direction, range_0_360=self.__range_0_360)
 
     @staticmethod
     def normalize_angle(angle: float, *, range_0_360: bool = False) -> float:
+        """Normalizes an angle to be between -180° and 180° (0° and 360° if self.__range_0_360 is True).
+
+        _extended_summary_
+
+        Args:
+            angle (float): The angle to normalize.
+            range_0_360 (bool, optional): Whether to wrap the direction of this vector to be between \
+            0° and 360°. If False, direction is wrapped to -180° and 180° instead. Defaults to False.
+
+        Returns:
+            float: The normalized version of the input angle.
+        """
+
         if range_0_360:
             return angle % 360
 
