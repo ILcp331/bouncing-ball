@@ -3,7 +3,7 @@ import math
 import pygame as pg
 
 from .ring import Ring
-from .vector import PolarVector
+from ..utils.vector import PolarVector
 
 
 class Ball(pg.sprite.Sprite):

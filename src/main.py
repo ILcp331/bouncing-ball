@@ -1,8 +1,8 @@
 import pygame as pg
 
 from .constants import FPS, TPS, WIDTH, HEIGHT
-from .ball import Ball
-from .ring import Ring
+from .sprites.ball import Ball
+from .sprites.ring import Ring
 
 pg.init()
 
