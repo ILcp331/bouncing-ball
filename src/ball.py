@@ -7,7 +7,7 @@ from .vector import PolarVector
 
 
 class Ball(pg.sprite.Sprite):
-    GRAVITY = 1
+    GRAVITY = 0.5
 
     def __init__(
         self,
