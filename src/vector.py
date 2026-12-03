@@ -36,6 +36,8 @@ class PolarVector:
     # ADDITION
     def __add__(self, other):
         other = PolarVector.__validify_vector(other)
+        if other == NotImplemented:
+            return NotImplemented
 
         self_cart = self.as_cartesian()
         other_cart = other.as_cartesian()
@@ -60,11 +62,15 @@ class PolarVector:
     # SUBTRACTION
     def __sub__(self, other):
         other = PolarVector.__validify_vector(other)
+        if other == NotImplemented:
+            return NotImplemented
 
         return self.__add__(other.__neg__())
 
     def __rsub__(self, other):
         other = PolarVector.__validify_vector(other)
+        if other == NotImplemented:
+            return NotImplemented
 
         return other.__add__(self.__neg__())
 
@@ -91,6 +97,8 @@ class PolarVector:
     # COMPARISON
     def __eq__(self, value):
         value = PolarVector.__validify_vector(value)
+        if value == NotImplemented:
+            return NotImplemented
 
         # Other value is invalid
         if value == NotImplemented:
@@ -136,19 +144,31 @@ class PolarVector:
         self.normalize_direction()
 
     @staticmethod
-    def dot(v1: PolarVector, v2: PolarVector) -> float:
+    def dot(a: PolarVector, b: PolarVector) -> float:
         """Calculates the dot product between two PolarVectors.
 
         Args:
-            v1 (PolarVector): Vector 1
-            v2 (PolarVector): Vector 2
+            a (PolarVector): Vector A
+            b (PolarVector): Vector B
 
         Returns:
             float: The resulting scalar value.
         """
 
-        v1 = PolarVector.__validify_vector(v1)
-        v2 = PolarVector.__validify_vector(v1)
+        v1 = PolarVector.__validify_vector(a)
+        v2 = PolarVector.__validify_vector(b)
+
+        if v1 == NotImplemented:
+            raise TypeError(
+                f'Vector A must be a polar vector of a tuple consisting of 2 numbers, '
+                f'got {a} instead.'
+            )
+
+        if v2 == NotImplemented:
+            raise TypeError(
+                f'Vector B must be a polar vector of a tuple consisting of 2 numbers, '
+                f'got {b} instead.'
+            )
 
         r1 = v1.magnitude
         r2 = v2.magnitude
@@ -238,3 +258,22 @@ class PolarVector:
 
         # Other is a tuple consisting of exactly 2 numbers
         return PolarVector(*other)
+
+if __name__ == "__main__":
+    print('===== Vector Arithmetics =====')
+    v1 = PolarVector(2, 30)
+    v2 = PolarVector(3, 60)
+    print(f'{v1} + {v2} = {v1 + v2}')
+    print(f'{v1} - {v2} = {v1 - v2}')
+    print(f'{v1} * 2 = {v1 * 2}')
+    print(f'{v2} * 1/3 = {v2 * (1/3)}')
+    print()
+
+    print('===== Vector Dot Product =====')
+    c1 = v1.as_cartesian()
+    c2 = v2.as_cartesian()
+
+    dotv = PolarVector.dot(v1, v2)
+    dotc = pg.Vector2.dot(c1, c2)
+
+    print(f'{v1} • {v2} = {dotv}')
