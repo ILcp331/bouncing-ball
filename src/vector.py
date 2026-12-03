@@ -29,13 +29,13 @@ class PolarVector:
 
     # ADDITION
     def __add__(self, other):
-        other = self.__validify_vector(other)
+        other = PolarVector.__validify_vector(other)
 
         self_cart = self.as_cartesian()
         other_cart = other.as_cartesian()
 
         result_cart = self_cart + other_cart
-        result_polar = self.from_cartesian(result_cart)
+        result_polar = PolarVector.from_cartesian(result_cart)
 
         return result_polar
 
@@ -53,12 +53,12 @@ class PolarVector:
 
     # SUBTRACTION
     def __sub__(self, other):
-        other = self.__validify_vector(other)
+        other = PolarVector.__validify_vector(other)
 
         return self.__add__(other.__neg__())
 
     def __rsub__(self, other):
-        other = self.__validify_vector(other)
+        other = PolarVector.__validify_vector(other)
 
         return other.__add__(self.__neg__())
 
@@ -84,7 +84,7 @@ class PolarVector:
 
     # COMPARISON
     def __eq__(self, value):
-        value = self.__validify_vector(value)
+        value = PolarVector.__validify_vector(value)
 
         if not math.isclose(self.magnitude, value.magnitude):
             return False
@@ -105,6 +105,29 @@ class PolarVector:
             round(self.direction, ndigits)
         )
 
+    # PUBLIC METHODS
+    def reflect_direction(self, mirror_angle: float) -> None:
+        if not isinstance(mirror_angle, (int, float)):
+            raise TypeError(
+                f'Mirror angle must be a number, '
+                f'got {mirror_angle} of type {type(mirror_angle)} instead.'
+            )
+
+        self.direction = 2 * mirror_angle - self.direction
+
+    @staticmethod
+    def dot(v1: PolarVector, v2: PolarVector) -> float:
+        v1 = PolarVector.__validify_vector(v1)
+        v2 = PolarVector.__validify_vector(v1)
+
+        r1 = v1.magnitude
+        r2 = v2.magnitude
+        theta1 = math.radians(v1.direction)
+        theta2 = math.radians(v2.direction)
+
+        return r1 * r2 * math.cos(theta2 - theta1)
+
+    # HELPER METHODS
     def as_cartesian(self) -> pg.Vector2:
         cart = pg.Vector2()
         cart.from_polar((self.magnitude, self.direction))
@@ -118,7 +141,7 @@ class PolarVector:
         return cls(*polar)
 
     def normalize_direction(self) -> None:
-        self.direction = self.normalize_angle(self.direction, range_0_360=self.__range_0_360)
+        self.direction = PolarVector.normalize_angle(self.direction, range_0_360=self.__range_0_360)
 
     @staticmethod
     def normalize_angle(angle: float, *, range_0_360: bool = False) -> float:
@@ -154,5 +177,3 @@ class PolarVector:
 
         # Other is a tuple consisting of exactly 2 numbers
         return PolarVector(*other)
-
-incoming = PolarVector()
