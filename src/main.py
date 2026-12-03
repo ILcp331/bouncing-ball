@@ -9,6 +9,8 @@ pg.init()
 
 
 class Game:
+    BALL_SPAWN_OFFSET = (0, -256)
+
     DEBUG_RING_CENTER_RADIUS = 4
     DEBUG_LINE_THICKNESS = 4
     DEBUG_LINE_LENGTH = 64
@@ -17,20 +19,50 @@ class Game:
         self.window = pg.display.set_mode((WIDTH, HEIGHT))
         self.clock = pg.time.Clock()
         self.running = True
-        self.debug_active = True
+        self.debug_active = False
         self.dt_fraction = 1.0
 
         self.balls = pg.sprite.Group()
 
         # Sprites
         self.ring = Ring((WIDTH / 2, HEIGHT / 2), 450, 16)
-        self.balls.add(
-            Ball(self.ring, self.ring.pos + pg.Vector2(0.1, -256), 16, (255, 128, 128)),
-            Ball(self.ring, self.ring.pos + pg.Vector2(0.2, -256), 16, (128, 255, 128)),
-            Ball(self.ring, self.ring.pos + pg.Vector2(0.3, -256), 16, (128, 128, 255)),
+        self.spawn_balls(
+            64,
+            16,
+            self.ring.pos + self.BALL_SPAWN_OFFSET,
+            (0.0001, 0),
+            (0, 100, 75, 100),
+            (8, 0, 0, 0)
         )
 
         pg.display.set_caption('Bouncing Ball Physics')
+
+    def spawn_balls(
+        self,
+        ball_count: int,
+        ball_radius: float,
+        init_pos: tuple[float, float],
+        pos_offset: tuple[float, float],
+        init_color_hsla: tuple[int, int, int, int],
+        color_offset_hsla: tuple[int, int, int, int],
+    ):
+        for n in range(ball_count):
+            ball_pos = init_pos + pg.Vector2(*pos_offset) * n
+            ball_color_hsla = (
+                (init_color_hsla[0] + color_offset_hsla[0] * n) % 360,  # Hue
+                (init_color_hsla[1] + color_offset_hsla[1] * n),        # Saturation
+                (init_color_hsla[2] + color_offset_hsla[2] * n),        # Lightness
+                (init_color_hsla[3] + color_offset_hsla[3] * n)         # Alpha
+            )
+
+            self.balls.add(
+                Ball(
+                    self.ring,
+                    ball_pos,
+                    ball_radius,
+                    pg.Color.from_hsla(ball_color_hsla),
+                )
+            )
 
     def update_sprites(self):
         self.ring.update()

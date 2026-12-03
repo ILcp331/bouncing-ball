@@ -14,7 +14,7 @@ class Ball(pg.sprite.Sprite):
         ring: Ring,
         pos: tuple[float, float],
         radius: float,
-        color: tuple[int, int, int] = (255, 128, 128),
+        color: tuple[int, int, int, int] = (255, 128, 128, 255),
         *groups
     ):
         super().__init__(*groups)
