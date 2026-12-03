@@ -239,6 +239,14 @@ class PolarVector:
 
         return cart
 
+    def copy(self) -> PolarVector:
+        """Returns a copy of this polar vector with identical components.
+
+        Returns:
+            PolarVector: A duplicated version of this vector.
+        """
+        return PolarVector(self.magnitude, self.direction)
+
     @staticmethod
     def find_normalized_angle(angle: float) -> float:
         """Normalizes an angle to be between -180° and 180° (0° and 360° if `PolarVector.RANGE_0_360` \
