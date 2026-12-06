@@ -32,7 +32,7 @@ class Ring(pg.sprite.Sprite):
             self.radius,
             self.thickness,
         )
-        self.rect = self.image.get_rect()
+        self.rect = self.image.get_frect()
         self.rect.center = self.pos
 
     def update(self):

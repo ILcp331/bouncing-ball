@@ -33,7 +33,7 @@ class Ball(pg.sprite.Sprite):
             (self.radius, self.radius),
             self.radius
         )
-        self.rect = self.image.get_rect()
+        self.rect = self.image.get_frect()
         self.rect.center = self.pos
 
     def get_vector_from_center(self) -> PolarVector:
