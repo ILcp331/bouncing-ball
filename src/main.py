@@ -147,7 +147,7 @@ class Game:
             f'pos: {round(focused_ball.pos, 3)}',
             f'vel: {round(focused_ball.vel, 3)}',
             f'vel vector: {round(PolarVector.from_cartesian(focused_ball.vel), 3)}',
-            f'angle from ring: {focused_ball.get_vector_from_center().direction:.3f}°',
+            f'pos vector: {round(focused_ball.get_vector_from_center(), 3)}',
             f'is ball outside ring: {focused_ball.is_outside_ring()}'
         ]
 
