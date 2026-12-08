@@ -1,6 +1,7 @@
 import pygame as pg
 
 from .constants import FPS, TPS, WIDTH, HEIGHT
+from .utils.vector import PolarVector
 from .ui.text import draw_lines
 from .sprites.ball import Ball
 from .sprites.ring import Ring
@@ -145,7 +146,8 @@ class Game:
             f'Inspecting Ball #{self.debug_focused_ball_idx}:',
             f'pos: {round(focused_ball.pos, 3)}',
             f'vel: {round(focused_ball.vel, 3)}',
-            f'angle angle from ring: {focused_ball.get_vector_from_center().direction:.3f}°',
+            f'vel vector: {round(PolarVector.from_cartesian(focused_ball.vel), 3)}',
+            f'angle from ring: {focused_ball.get_vector_from_center().direction:.3f}°',
             f'is ball outside ring: {focused_ball.is_outside_ring()}'
         ]
 
