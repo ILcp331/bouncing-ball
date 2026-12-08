@@ -144,6 +144,7 @@ class Game:
         # Text Overlays
         self.debug_lines_left = [
             f'Inspecting Ball #{self.debug_focused_ball_idx}:',
+            f'no. of bounces: {focused_ball.bounces}',
             f'pos: {round(focused_ball.pos, 3)}',
             f'vel: {round(focused_ball.vel, 3)}',
             f'vel vector: {PolarVector.from_cartesian(focused_ball.vel):.3f}',

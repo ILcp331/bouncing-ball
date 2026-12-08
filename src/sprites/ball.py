@@ -39,6 +39,9 @@ class Ball(pg.sprite.Sprite):
         self.rect = self.image.get_frect()
         self.rect.center = self.pos
 
+        self.bounces = 0
+        self.just_bounced = False
+
     def get_vector_from_center(self) -> PolarVector:
         dpos = self.pos - self.ring.pos
         vector = PolarVector.from_cartesian(dpos)
@@ -68,6 +71,10 @@ class Ball(pg.sprite.Sprite):
 
         self.vel = vel_vector.as_cartesian()
 
+        # Don't count bouncing on comsecutive frames as multiple bounces (e.g. rolling on the ground)
+        if not self.just_bounced:
+            self.bounces += 1
+
     def physics(self, dt: float):
         self.vel.y += self.GRAVITY * dt
 
@@ -76,6 +83,11 @@ class Ball(pg.sprite.Sprite):
         if self.is_outside_ring():
             self.snap_inbounds()
             self.bounce()
+
+            self.just_bounced = True
+
+        else:
+            self.just_bounced = False
 
     def update(self, dt: float):
         self.physics(dt)
