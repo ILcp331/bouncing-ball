@@ -146,8 +146,8 @@ class Game:
             f'Inspecting Ball #{self.debug_focused_ball_idx}:',
             f'pos: {round(focused_ball.pos, 3)}',
             f'vel: {round(focused_ball.vel, 3)}',
-            f'vel vector: {round(PolarVector.from_cartesian(focused_ball.vel), 3)}',
-            f'pos vector: {round(focused_ball.get_vector_from_center(), 3)}',
+            f'vel vector: {PolarVector.from_cartesian(focused_ball.vel):.3f}',
+            f'pos vector: {focused_ball.get_vector_from_center():.3f}',
             f'is ball outside ring: {focused_ball.is_outside_ring()}'
         ]
 
